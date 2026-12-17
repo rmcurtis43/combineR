@@ -3,14 +3,14 @@
 \docType{data}
 \name{draft_all}
 \alias{draft_all}
-\title{NFL Draft data bundled with combineR (1936-2021)}
+\title{NFL Draft data bundled with combineR (1936-2026)}
 \format{
 A data frame with one row per draft pick, including \code{draft_year},
 \code{draft_round}, \code{draft_round_pick}, \code{draft_overall_pick}, \code{player},
 \code{draft_team}, \code{position} and \code{team}.
 }
 \source{
-drafthistory.com
+nflverse (1980-current) and drafthistory.com (1936-1979)
 }
 \usage{
 draft_all

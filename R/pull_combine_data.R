@@ -6,7 +6,7 @@
 #' sourced from Pro Football Reference. Pro Football Reference itself now blocks
 #' automated requests, so it is no longer scraped directly. If the nflverse file
 #' cannot be reached (e.g. offline), the data bundled with the package
-#' (2000-2022, see [combine_all]) are used instead, with a warning.
+#' (see [combine_all]) are used instead, with a warning.
 #'
 #' @param start_year Year. Start year of data gather (e.g. 2020). Data is only available starting from the year 2000.  If no start_year or end_year is specified, data from 2000-current is pulled.
 #' @param end_year Year. End year of data gather (e.g. 2026). Defaults to the current year.
@@ -35,7 +35,7 @@ pull_combine_data <- function(start_year = 2000, end_year = as.numeric(format(Sy
   )
 
   if (is.null(raw)) {
-    warning("Could not reach the nflverse combine data; using the data bundled with combineR (2000-2022).",
+    warning("Could not reach the nflverse combine data; using the data bundled with combineR.",
             call. = FALSE)
     return(
       combineR::combine_all %>%

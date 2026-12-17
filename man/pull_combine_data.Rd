@@ -24,7 +24,7 @@ read from the open nflverse combine release
 sourced from Pro Football Reference. Pro Football Reference itself now blocks
 automated requests, so it is no longer scraped directly. If the nflverse file
 cannot be reached (e.g. offline), the data bundled with the package
-(2000-2022, see \link{combine_all}) are used instead, with a warning.
+(see \link{combine_all}) are used instead, with a warning.
 }
 \examples{
 \dontrun{

@@ -3,22 +3,22 @@
 \docType{data}
 \name{combine_all}
 \alias{combine_all}
-\title{NFL Combine data bundled with combineR (2000-2022)}
+\title{NFL Combine data bundled with combineR (2000-2026)}
 \format{
-A data frame with 7,679 rows and 30 columns, including \code{player},
+A data frame with 8,968 rows and 30 columns, including \code{player},
 \code{combine_year}, \code{draft_year}, \code{team}, \code{conference}, \code{position},
 \code{position2}, \code{height_in}, \code{weight_lbs}, \code{vertical_in}, \code{broad_jump_in},
 \code{bench}, \code{x3cone}, \code{shuttle} and \code{x40yd}.
 }
 \source{
-Pro Football Reference, \url{https://www.pro-football-reference.com/}
+nflverse (\url{https://github.com/nflverse/nflverse-data}), from Pro Football Reference
 }
 \usage{
 combine_all
 }
 \description{
 A snapshot of NFL Combine results with draft, team and image information.
-Used by \code{\link[=pull_combine_data]{pull_combine_data()}} as an offline fallback. For combines after
-2022 use \code{\link[=pull_combine_data]{pull_combine_data()}}.
+Used by \code{\link[=combine_data]{combine_data()}}, and by \code{\link[=pull_combine_data]{pull_combine_data()}} as an offline
+fallback. Rebuild with \code{data-raw/build_nflverse_data.R}.
 }
 \keyword{datasets}
