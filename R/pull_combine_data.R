@@ -48,8 +48,31 @@ pull_combine_data <- function(start_year = 2000, end_year = as.numeric(format(Sy
     )
   }
 
+  # nflverse draft picks fill in draft details the combine file has not caught up on
+  picks <- tryCatch(
+    utils::read.csv("https://github.com/nflverse/nflverse-data/releases/download/draft_picks/draft_picks.csv",
+                    stringsAsFactors = FALSE, na.strings = c("", "NA")) %>%
+      dplyr::filter(!is.na(pfr_player_id)) %>%
+      dplyr::distinct(pfr_player_id, .keep_all = TRUE) %>%
+      dplyr::transmute(pfr_id = pfr_player_id, dp_year = season, dp_round = round,
+                       dp_pick = pick, dp_team = nfl_team(team, season)),
+    error = function(e) NULL,
+    warning = function(w) NULL
+  )
+  if (is.null(picks)) {
+    picks <- data.frame(pfr_id = character(), dp_year = numeric(), dp_round = numeric(),
+                        dp_pick = numeric(), dp_team = character())
+  }
+
   data <- raw %>%
     dplyr::filter(season %in% c(start_year:end_year)) %>%
+    dplyr::left_join(picks, by = "pfr_id") %>%
+    dplyr::mutate(
+      draft_year  = dplyr::coalesce(as.numeric(draft_year), as.numeric(dp_year)),
+      draft_round = dplyr::coalesce(as.numeric(draft_round), as.numeric(dp_round)),
+      draft_ovr   = dplyr::coalesce(as.numeric(draft_ovr), as.numeric(dp_pick)),
+      draft_team  = dplyr::coalesce(draft_team, dp_team)
+    ) %>%
     tidyr::separate(ht, c("ht_ft", "ht_in"), sep = "-", fill = "right", remove = FALSE) %>%
     dplyr::mutate(dplyr::across(c(ht_ft, ht_in), as.numeric)) %>%
     dplyr::mutate(
@@ -65,16 +88,7 @@ pull_combine_data <- function(start_year = 2000, end_year = as.numeric(format(Sy
       x3cone = cone,
       x40yd = forty,
       school = stringr::str_replace(school, "St\\.", "State"),
-      # general list of positions ("QB" "TE" "WR" "OL" "DB" "LB" "DL" "RB" "LS" "PK")
-      position2 = dplyr::case_when(
-        pos %in% c("T", "OT", "OG", "G", "C", "OL") ~ "OL",
-        pos %in% c("NT", "DE", "DT", "EDGE", "DL") ~ "DL",
-        pos %in% c("ILB", "OLB", "LB") ~ "LB",
-        pos %in% c("CB", "S", "SAF", "DB", "CB/WR") ~ "DB",
-        pos %in% c("P", "K") ~ "PK",
-        pos == "FB" ~ "RB",
-        TRUE ~ as.character(pos)
-      ),
+      position2 = position_group(pos),
       # change past team names to current active team
       draft_team = dplyr::case_when(
         draft_team %in% c("Washington Redskins", "Washington Football Team") ~ "Washington Commanders",
@@ -89,6 +103,7 @@ pull_combine_data <- function(start_year = 2000, end_year = as.numeric(format(Sy
                   height_in, height_ft_in, weight_lbs, weight_kg,
                   vertical_in, vertical_cm, broad_jump_in, broad_jump_cm,
                   bench, x3cone, shuttle, x40yd) %>%
+    dplyr::mutate(dplyr::across(dplyr::where(is.integer), as.numeric)) %>%
     dplyr::arrange(desc(combine_year), draft_overall_pick)
 
   return(dplyr::as_tibble(data))

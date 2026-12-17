@@ -14,6 +14,9 @@ library(dplyr)
 library(tidyr)
 library(stringr)
 
+# shared helpers: nfl_team(), nfl_nickname(), position_group()
+source("R/teams.R")
+
 nflverse <- function(tag) {
   utils::read.csv(
     paste0("https://github.com/nflverse/nflverse-data/releases/download/", tag, "/", tag, ".csv"),
@@ -54,71 +57,6 @@ headshots <- players_raw %>%
   filter(!is.na(pfr_id), !is.na(headshot)) %>%
   distinct(pfr_id, .keep_all = TRUE) %>%
   select(pfr_id, headshot)
-
-# PFR team code + year -> current full name (combine) and era nickname (draft)
-nfl_team <- function(abbr, year) {
-  case_when(
-    abbr == "ARI" | abbr == "PHO" | (abbr == "STL" & year <= 1987) ~ "Arizona Cardinals",
-    abbr == "ATL" ~ "Atlanta Falcons",
-    abbr == "BAL" & year <= 1983 ~ "Indianapolis Colts",
-    abbr == "BAL" ~ "Baltimore Ravens",
-    abbr == "BUF" ~ "Buffalo Bills",
-    abbr == "CAR" ~ "Carolina Panthers",
-    abbr == "CHI" ~ "Chicago Bears",
-    abbr == "CIN" ~ "Cincinnati Bengals",
-    abbr == "CLE" ~ "Cleveland Browns",
-    abbr == "DAL" ~ "Dallas Cowboys",
-    abbr == "DEN" ~ "Denver Broncos",
-    abbr == "DET" ~ "Detroit Lions",
-    abbr == "GNB" ~ "Green Bay Packers",
-    abbr == "HOU" & year <= 1996 ~ "Tennessee Titans",
-    abbr == "HOU" ~ "Houston Texans",
-    abbr == "IND" ~ "Indianapolis Colts",
-    abbr == "JAX" ~ "Jacksonville Jaguars",
-    abbr == "KAN" ~ "Kansas City Chiefs",
-    abbr %in% c("LAC", "SDG") ~ "Los Angeles Chargers",
-    abbr %in% c("LAR", "RAM", "STL") ~ "Los Angeles Rams",
-    abbr %in% c("LVR", "OAK", "RAI") ~ "Las Vegas Raiders",
-    abbr == "MIA" ~ "Miami Dolphins",
-    abbr == "MIN" ~ "Minnesota Vikings",
-    abbr == "NOR" ~ "New Orleans Saints",
-    abbr == "NWE" ~ "New England Patriots",
-    abbr == "NYG" ~ "New York Giants",
-    abbr == "NYJ" ~ "New York Jets",
-    abbr == "PHI" ~ "Philadelphia Eagles",
-    abbr == "PIT" ~ "Pittsburgh Steelers",
-    abbr == "SEA" ~ "Seattle Seahawks",
-    abbr == "SFO" ~ "San Francisco 49ers",
-    abbr == "TAM" ~ "Tampa Bay Buccaneers",
-    abbr == "TEN" ~ "Tennessee Titans",
-    abbr == "WAS" ~ "Washington Commanders",
-    TRUE ~ NA_character_
-  )
-}
-
-# nickname used at the time of the draft (matches the old draft_all style)
-nfl_nickname <- function(abbr, year) {
-  full <- nfl_team(abbr, year)
-  case_when(
-    abbr == "HOU" & year <= 1996 ~ "Oilers",
-    abbr == "TEN" & year <= 1998 ~ "Oilers",
-    abbr == "WAS" & year <= 2020 ~ "Redskins",
-    abbr == "WAS" & year <= 2021 ~ "Football Team",
-    TRUE ~ word(full, -1)
-  )
-}
-
-position_group <- function(pos) {
-  case_when(
-    pos %in% c("T", "OT", "OG", "G", "C", "OL") ~ "OL",
-    pos %in% c("NT", "DE", "DT", "EDGE", "DL") ~ "DL",
-    pos %in% c("ILB", "OLB", "LB") ~ "LB",
-    pos %in% c("CB", "S", "SAF", "DB", "CB/WR") ~ "DB",
-    pos %in% c("P", "K") ~ "PK",
-    pos == "FB" ~ "RB",
-    TRUE ~ as.character(pos)
-  )
-}
 
 # ---- combine_all ---------------------------------------------------------------
 
@@ -188,6 +126,7 @@ combine_all <- combine_raw %>%
     player_image, team_image, conference_image
   ) %>%
   arrange(desc(combine_year), draft_overall_pick) %>%
+  mutate(across(where(is.integer), as.numeric)) %>%
   as_tibble()
 
 # ---- draft_all -----------------------------------------------------------------
@@ -225,6 +164,7 @@ draft_all <- old_draft %>%
   mutate(draft_team = if_else(draft_team == "redskins", "Redskins", draft_team)) %>%
   bind_rows(draft_new) %>%
   arrange(desc(draft_year), draft_overall_pick) %>%
+  mutate(across(where(is.integer), as.numeric)) %>%
   as_tibble()
 
 # ---- write -----------------------------------------------------------------------

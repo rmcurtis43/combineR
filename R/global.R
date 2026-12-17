@@ -48,5 +48,6 @@ utils::globalVariables(c(
 
 # pull_combine_data (nflverse source) variables
 utils::globalVariables(c(
-  "season", "player_name", "draft_ovr", "cone", "forty", "team"
+  "season", "player_name", "draft_ovr", "cone", "forty", "team",
+  "pfr_id", "pfr_player_id", "pick", "dp_year", "dp_round", "dp_pick", "dp_team"
 ))
