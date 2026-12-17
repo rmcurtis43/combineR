@@ -1,7 +1,7 @@
 Package: combineR
 Type: Package
-Title: Package for Gathering and Exploring NFL Combine adn Draft Data
-Version: 0.1.2
+Title: Package for Gathering and Exploring NFL Combine and Draft Data
+Version: 0.2.0
 Author: Ryan Curtis
 Maintainer: Ryan Curtis <rmcurtis43@yahoo.com>
 Description: This package is used for gathering and exploring 2000 - current NFL combine data from Pro-Football-Reference and NFL draft data 1936 - Current from drafthistory.com. Pro-Football-Reference utilizes Official NFL data for current NFL seasons.
@@ -9,14 +9,10 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.1.2
 Imports: 
     dplyr,
     tidyr,
     purrr,
-    rvest,
-    janitor,
-    xml2,
     stringr,
     gt
 Depends: 
@@ -24,3 +20,4 @@ Depends:
 Suggests: 
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2

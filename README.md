@@ -36,7 +36,7 @@ devtools::install_github("rmcurtis43/combineR")
 
 ## Version 1.2.1 Update
 
-You can now use the `combine_data()` function to pull the most update combine dataset which includes combine scores, player images, team/conference logos, and lower body power estimations from the broad and vertical jumps (Mann and Sayers equations, respectively). A `draft_data()` function has also been included, which allows the user to gather NFL draft data from 1936-current from [drafthistory.com](https://drafthistory.com). The `pull_combine_data()` function is still available for those who have workflows already in place, it is however recommended to use `combine_data()`. 
+You can now use the `combine_data()` function to pull the most update combine dataset which includes combine scores, player images, team/conference logos, and lower body power estimations from the broad and vertical jumps (Mann and Sayers equations, respectively). A `draft_data()` function has also been included, which allows the user to gather NFL draft data from 1936-current from [drafthistory.com](https://drafthistory.com). `combine_data()` covers 2000-2022. For newer combines, use `pull_combine_data()`, which reads the open [nflverse combine data](https://github.com/nflverse/nflverse-data/releases/tag/combine) (2000-current, sourced from Pro Football Reference). Pro Football Reference now blocks automated requests, so the package no longer scrapes it directly. `benchmark_table()` uses `pull_combine_data()`, so benchmarks include the latest combine. 
 
 ***
 

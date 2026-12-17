@@ -2,21 +2,29 @@
 % Please edit documentation in R/pull_combine_data.R
 \name{pull_combine_data}
 \alias{pull_combine_data}
-\title{Pull NFL Combine Data from Pro Football Reference}
+\title{Pull NFL Combine Data}
 \usage{
-pull_combine_data(start_year = 2000, end_year = 2022)
+pull_combine_data(
+  start_year = 2000,
+  end_year = as.numeric(format(Sys.Date(), "\%Y"))
+)
 }
 \arguments{
-\item{start_year}{Year. Start year of data gather (e.g. 2020). Data is only available starting from the year 2000.  If no start_year or end_year is specific, data from 2000-current is pulled.}
+\item{start_year}{Year. Start year of data gather (e.g. 2020). Data is only available starting from the year 2000.  If no start_year or end_year is specified, data from 2000-current is pulled.}
 
-\item{end_year}{Year. End year of data gather (e.g. 2021).}
+\item{end_year}{Year. End year of data gather (e.g. 2026). Defaults to the current year.}
 }
 \value{
-A data frame with descriptive statistics. If you are only interested in certain columns
-you can add these columns.
+A data frame with one row per combine participant.
 }
 \description{
-Pull NFL Combine Data from Pro Football Reference
+Returns NFL Combine results from 2000 to the most recent combine. Data are
+read from the open nflverse combine release
+(\url{https://github.com/nflverse/nflverse-data/releases/tag/combine}), which is
+sourced from Pro Football Reference. Pro Football Reference itself now blocks
+automated requests, so it is no longer scraped directly. If the nflverse file
+cannot be reached (e.g. offline), the data bundled with the package
+(2000-2022, see \link{combine_all}) are used instead, with a warning.
 }
 \examples{
 \dontrun{
