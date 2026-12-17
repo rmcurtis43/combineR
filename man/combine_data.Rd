@@ -4,19 +4,24 @@
 \alias{combine_data}
 \title{Extract NFL Combine Data w/ Images}
 \usage{
-combine_data(start_year = 2000, end_year = 2022)
+combine_data(
+  start_year = 2000,
+  end_year = as.numeric(format(Sys.Date(), "\%Y"))
+)
 }
 \arguments{
 \item{start_year}{Year. Start year of data gather (e.g. 2020). Data is only available starting from the year 2000.  If no start_year or end_year is specific, data from 2000-current is pulled.}
 
-\item{end_year}{Year. End year of data gather (e.g. 2022).}
+\item{end_year}{Year. End year of data gather (e.g. 2026). Defaults to the current year.}
 }
 \value{
 A data frame with descriptive statistics. If you are only interested in certain columns
 you can add these columns.
 }
 \description{
-Extract NFL Combine Data w/ Images
+Combine results (2000-current) with draft details, school conference and
+logo, player headshot and lower body power estimates. Rebuilt from nflverse
+data with \code{data-raw/build_nflverse_data.R}.
 }
 \examples{
 \dontrun{

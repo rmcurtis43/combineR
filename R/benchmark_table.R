@@ -19,7 +19,7 @@
 benchmark_table <- function(test = '40yd', positions = c('DB', 'DL', 'LB', 'OL', 'QB', 'RB', 'TE', 'WR', 'PK', 'LS')){
 
 
-  # pull combineR data
+  # pull combineR data (nflverse, 2000-current; falls back to bundled data)
   data <- pull_combine_data()
 
   percentile_data <- data %>%
@@ -54,13 +54,13 @@ benchmark_table <- function(test = '40yd', positions = c('DB', 'DL', 'LB', 'OL',
   percentile_data_fwd <- data %>%
     select(position=position2, Height=height_in, Weight=weight_lbs, `Vertical Jump`=vertical_in, `Broad Jump`=broad_jump_in, Bench=bench) %>%
     group_by(position) %>%
-    summarize_at(vars(Height:Bench), funs(!!!p_funs))
+    summarize_at(vars(Height:Bench), p_funs)
 
 
   percentile_data_rev <- data %>%
     select(position=position2,`3cone`=x3cone, Shuttle=shuttle, `40yd`=x40yd) %>%
     group_by(position) %>%
-    summarize_at(vars(`3cone`:`40yd`), funs(!!!p_funs_rev))
+    summarize_at(vars(`3cone`:`40yd`), p_funs_rev)
 
   percentile_data <- percentile_data_fwd %>%
     cbind(percentile_data_rev) %>%
@@ -267,14 +267,14 @@ benchmark_table <- function(test = '40yd', positions = c('DB', 'DL', 'LB', 'OL',
       subtitle = 'Percentile by Position'
     ) %>%
     # fmt_number(
-    #   columns = vars(!!!syms(positions)),
+    #   columns = c(!!!syms(positions)),
     #   decimals = 2
     # ) %>%
     cols_align(
       align = "center",
-      columns = vars(Percentile, Class)
+      columns = c(Percentile, Class)
     ) %>%
-    tab_source_note("Data Source: {combineR}/Pro Football Reference") %>%
+    tab_source_note("Data Source: {combineR}/nflverse/Pro Football Reference") %>%
     tab_header(
       title = md(paste0('**', test,' ',metric[1], '**')),
       subtitle = "Percentile by Position (NFL Combine)"
@@ -285,7 +285,7 @@ benchmark_table <- function(test = '40yd', positions = c('DB', 'DL', 'LB', 'OL',
         cell_text(color = "black")
       ),
       locations = cells_body(
-        columns = vars(Percentile, Class, !!!syms(positions)),
+        columns = c(Percentile, Class, !!!syms(positions)),
         rows = 1)
     ) %>%
     tab_style(
@@ -294,7 +294,7 @@ benchmark_table <- function(test = '40yd', positions = c('DB', 'DL', 'LB', 'OL',
         cell_text(color = "white")
       ),
       locations = cells_body(
-        columns = vars(Percentile, Class, !!!syms(positions)),
+        columns = c(Percentile, Class, !!!syms(positions)),
         rows = 2)
     ) %>%
     tab_style(
@@ -303,7 +303,7 @@ benchmark_table <- function(test = '40yd', positions = c('DB', 'DL', 'LB', 'OL',
         cell_text(color = "white")
       ),
       locations = cells_body(
-        columns = vars(Percentile, Class, !!!syms(positions)),
+        columns = c(Percentile, Class, !!!syms(positions)),
         rows = 3)
     ) %>%
     tab_style(
@@ -312,7 +312,7 @@ benchmark_table <- function(test = '40yd', positions = c('DB', 'DL', 'LB', 'OL',
         cell_text(color = "black")
       ),
       locations = cells_body(
-        columns = vars(Percentile, Class, !!!syms(positions)),
+        columns = c(Percentile, Class, !!!syms(positions)),
         rows = 4)
     ) %>%
     tab_style(
@@ -321,7 +321,7 @@ benchmark_table <- function(test = '40yd', positions = c('DB', 'DL', 'LB', 'OL',
         cell_text(color = "black")
       ),
       locations = cells_body(
-        columns = vars(Percentile, Class, !!!syms(positions)),
+        columns = c(Percentile, Class, !!!syms(positions)),
         rows = 5)
     ) %>%
     tab_style(
@@ -330,7 +330,7 @@ benchmark_table <- function(test = '40yd', positions = c('DB', 'DL', 'LB', 'OL',
         cell_text(color = "black")
       ),
       locations = cells_body(
-        columns = vars(Percentile, Class, !!!syms(positions)),
+        columns = c(Percentile, Class, !!!syms(positions)),
         rows = 6)
     ) %>%
     tab_style(
@@ -339,7 +339,7 @@ benchmark_table <- function(test = '40yd', positions = c('DB', 'DL', 'LB', 'OL',
         cell_text(color = "white")
       ),
       locations = cells_body(
-        columns = vars(Percentile, Class, !!!syms(positions)),
+        columns = c(Percentile, Class, !!!syms(positions)),
         rows = 7)
     ) %>%
     tab_style(
@@ -348,7 +348,7 @@ benchmark_table <- function(test = '40yd', positions = c('DB', 'DL', 'LB', 'OL',
         cell_text(color = "white")
       ),
       locations = cells_body(
-        columns = vars(Percentile, Class, !!!syms(positions)),
+        columns = c(Percentile, Class, !!!syms(positions)),
         rows = 8)
     ) %>%
     tab_style(
@@ -361,7 +361,7 @@ benchmark_table <- function(test = '40yd', positions = c('DB', 'DL', 'LB', 'OL',
       ),
       locations = list(
         cells_body(
-          columns = vars(Percentile)
+          columns = c(Percentile)
         )
       )
     ) %>%
@@ -375,7 +375,7 @@ benchmark_table <- function(test = '40yd', positions = c('DB', 'DL', 'LB', 'OL',
       ),
       locations = list(
         cells_body(
-          columns = vars(Class)
+          columns = c(Class)
         )
       )
     ) %>%
@@ -403,7 +403,7 @@ benchmark_table <- function(test = '40yd', positions = c('DB', 'DL', 'LB', 'OL',
       ),
       locations = list(
         cells_body(
-          columns = vars(!!!syms(positions))
+          columns = c(!!!syms(positions))
         )
       )
     ) %>%
